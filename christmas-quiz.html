@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Nunito+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #041c4a;
+    --deep: #05266a;
+    --card: #ffffff;
+    --ink: #073590;
+    --muted: #4a5f8a;
+    --yellow: #ffd100;
+    --yellow-deep: #e6bc00;
+    --red: #d7263d;
+    --green: #1f8a4c;
+    --snow: #f4f7ff;
+    --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+    --font-body: "Nunito Sans", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: var(--font-body);
+    color: #fff;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 120% 80% at 50% -20%, #1a4a9e 0%, transparent 55%),
+      radial-gradient(circle at 12% 28%, rgba(255, 209, 0, 0.12) 0%, transparent 22%),
+      radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.1) 0%, transparent 18%),
+      radial-gradient(circle at 70% 70%, rgba(215, 38, 61, 0.12) 0%, transparent 28%),
+      linear-gradient(180deg, #0a2f7a 0%, #073590 35%, #041c4a 70%, #021230 100%);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 8% 12%, #fff 100%, transparent),
+      radial-gradient(1.5px 1.5px at 22% 40%, rgba(255,255,255,0.9) 100%, transparent),
+      radial-gradient(1px 1px at 35% 18%, #fff 100%, transparent),
+      radial-gradient(1.5px 1.5px at 48% 55%, rgba(255,255,255,0.75) 100%, transparent),
+      radial-gradient(1px 1px at 62% 25%, #fff 100%, transparent),
+      radial-gradient(2px 2px at 75% 45%, rgba(255,255,255,0.85) 100%, transparent),
+      radial-gradient(1px 1px at 88% 15%, #fff 100%, transparent),
+      radial-gradient(1.5px 1.5px at 15% 72%, rgba(255,255,255,0.7) 100%, transparent),
+      radial-gradient(1px 1px at 42% 80%, #fff 100%, transparent),
+      radial-gradient(1.5px 1.5px at 58% 68%, rgba(255,255,255,0.8) 100%, transparent),
+      radial-gradient(1px 1px at 92% 78%, #fff 100%, transparent),
+      radial-gradient(2px 2px at 5% 50%, rgba(255,209,0,0.55) 100%, transparent),
+      radial-gradient(1.5px 1.5px at 95% 60%, rgba(255,209,0,0.45) 100%, transparent);
+    animation: stars 8s ease-in-out infinite alternate;
+  }
+  @keyframes stars {
+    from { opacity: 0.65; }
+    to { opacity: 1; }
+  }
+  .skyline {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 140px;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(2, 18, 48, 0.35) 100%),
+      radial-gradient(ellipse 40% 100% at 15% 100%, #0a3a28 0%, transparent 70%),
+      radial-gradient(ellipse 35% 95% at 38% 100%, #0c452e 0%, transparent 68%),
+      radial-gradient(ellipse 45% 110% at 62% 100%, #0a3a28 0%, transparent 72%),
+      radial-gradient(ellipse 30% 90% at 85% 100%, #0c452e 0%, transparent 65%);
+  }
+  .skyline::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 28px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.12));
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .flake {
+    position: absolute; top: -10px; background: #fff; border-radius: 50%;
+    opacity: 0.85; animation: fall linear infinite;
+    box-shadow: 0 0 4px rgba(255,255,255,0.6);
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 640px; margin: 0 auto; padding: 1.25rem 1rem 3rem;
+  }
+  .lights {
+    display: flex; justify-content: space-between; height: 28px; margin-bottom: 0.75rem;
+    background: linear-gradient(#1a1208, #1a1208) center 6px / 100% 2px no-repeat;
+  }
+  .bulb {
+    width: 12px; height: 16px; border-radius: 40% 40% 45% 45%;
+    margin-top: 6px; box-shadow: 0 0 10px currentColor;
+    animation: twinkle 1.6s ease-in-out infinite;
+  }
+  .bulb:nth-child(3n) { background: var(--yellow); color: var(--yellow); }
+  .bulb:nth-child(3n+1) { background: #fff; color: #fff; animation-delay: .3s; }
+  .bulb:nth-child(3n+2) { background: var(--red); color: var(--red); animation-delay: .6s; }
+  @keyframes twinkle { 50% { opacity: 0.4; } }
+  h1 {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 8vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+  .card {
+    background: var(--card); color: var(--ink);
+    border-radius: 1rem; padding: 1.25rem;
+    border: 4px solid var(--yellow);
+    box-shadow: 0 18px 40px rgba(0,0,0,.28);
+  }
+  .progress {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem; font-weight: 700;
+    color: #d7e3ff; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .bar {
+    height: 10px; background: rgba(255,255,255,.2); border-radius: 99px;
+    margin-bottom: 0.9rem; overflow: hidden;
+  }
+  .bar > span {
+    display: block; height: 100%; width: 0; background: var(--yellow);
+    transition: width .25s ease;
+  }
+  .q {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 4vw, 1.65rem);
+    line-height: 1.15; font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+  .opts { display: grid; gap: 0.5rem; }
+  .opt {
+    width: 100%; text-align: left; padding: 0.75rem 0.9rem;
+    border: 2px solid #c9d6ef; border-radius: 0.75rem;
+    background: var(--snow); color: var(--ink);
+    font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+  }
+  .opt:hover:not(:disabled) {
+    border-color: var(--yellow);
+    background: #fff8d6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(7, 53, 144, 0.18);
+  }
+  .opt:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  .opt.correct { background: var(--yellow); border-color: var(--yellow-deep); color: var(--deep); }
+  .opt.wrong { background: #fde8ec; border-color: var(--red); color: var(--red); }
+  .opt:disabled { cursor: default; transform: none; box-shadow: none; }
+  .feedback {
+    min-height: 1.4em; margin: 0.85rem 0 0.4rem;
+    font-weight: 800; line-height: 1.4;
+  }
+  .feedback.good { color: var(--green); }
+  .feedback.bad { color: var(--red); }
+  .btn {
+    display: none; width: 100%; margin-top: 0.5rem;
+    padding: 0.9rem 1rem; border: 0; border-radius: 999px;
+    background: var(--yellow); color: var(--deep);
+    font-family: var(--font-display);
+    font-size: 1.35rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    cursor: pointer; box-shadow: 0 6px 0 var(--yellow-deep);
+    transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+  }
+  .btn:hover {
+    background: #ffe14a;
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 0 var(--yellow-deep);
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--yellow-deep); filter: none; }
+  .btn.show { display: block; }
+  .btn.secondary {
+    background: var(--deep); color: var(--yellow);
+    box-shadow: 0 6px 0 #031844; margin-top: 0.55rem;
+  }
+  .btn.secondary:hover {
+    background: #0a3fa8;
+    color: #fff;
+    box-shadow: 0 8px 0 #031844;
+  }
+  .start, .result { text-align: center; }
+  .start p, .result p { color: var(--muted); line-height: 1.5; font-weight: 600; }
+  .score {
+    font-family: var(--font-display);
+    font-size: 3.6rem; font-weight: 800; margin: 0.4rem 0;
+    color: var(--deep); letter-spacing: 0.02em;
+  }
+  .hidden { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .flake, .bulb, body::before { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="skyline" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="lights" id="lights" aria-hidden="true"></div>
+
+    <section id="start" class="card start">
+      <h1 style="color:var(--deep)">Christmas Quiz</h1>
+      <p>25 festive questions. No bag fees. Board when ready.</p>
+      <button class="btn show" id="begin" type="button">Start quiz</button>
+    </section>
+
+    <section id="play" class="hidden">
+      <div class="progress">
+        <span id="gate">Question 1 of 25</span>
+        <span id="live">Score 0</span>
+      </div>
+      <div class="bar"><span id="bar"></span></div>
+      <div class="card">
+        <p class="q" id="q"></p>
+        <div class="opts" id="opts"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <button class="btn" id="next" type="button">Next question</button>
+      </div>
+    </section>
+
+    <section id="result" class="card result hidden">
+      <h1 style="color:var(--deep)">Your score</h1>
+      <p class="score" id="score">0/25</p>
+      <p id="rank"></p>
+      <button class="btn show secondary" id="again" type="button">Play again</button>
+    </section>
+  </div>
+
+<script>
+const QUESTIONS = [
+  { q: "Which of Santa’s reindeer shares its name with another holiday mascot?", a: ["Dancer", "Cupid", "Vixen", "Comet"], c: 1 },
+  { q: "In the song \"The Twelve Days of Christmas,\" what is given on the seventh day?", a: ["Geese a-laying", "Swans a-swimming", "Maids a-milking", "Lords a-leaping"], c: 1 },
+  { q: "Which country started the tradition of putting up a Christmas tree?", a: ["Germany", "England", "Norway", "United States"], c: 0 },
+  { q: "What are you supposed to do when you find yourself under the mistletoe?", a: ["Sing a carol", "Exchange a gift", "Kiss someone", "Make a wish"], c: 2 },
+  { q: "In the movie Elf, what is the first rule of \"The Code of Elves\"?", a: ["Treat every day like Christmas", "There's room for everyone on the Nice List", "The best way to spread Christmas cheer is singing loud for all to hear", "Always eat syrup with spaghetti"], c: 0 },
+  { q: "What is the name of the Grinch’s loyal dog?", a: ["Buddy", "Max", "Buster", "Toby"], c: 1 },
+  { q: "Which popular Christmas beverage is also known as \"milk punch\"?", a: ["Hot chocolate", "Mulled cider", "Eggnog", "Wassail"], c: 2 },
+  { q: "What color are the berries on a traditional mistletoe plant?", a: ["Red", "White", "Blue", "Orange"], c: 1 },
+  { q: "In A Christmas Carol, how many ghosts visit Ebenezer Scrooge in total?", a: ["Three", "Four", "Five", "Two"], c: 1 },
+  { q: "Where does the McCallister family go on vacation in the first Home Alone movie?", a: ["London", "Rome", "Paris", "Madrid"], c: 2 },
+  { q: "Which Christmas song was originally written for Thanksgiving?", a: ["Jingle Bells", "Silent Night", "Deck the Halls", "White Christmas"], c: 0 },
+  { q: "What is Frosty the Snowman’s nose made of?", a: ["A carrot", "A button", "A piece of coal", "A pebble"], c: 1 },
+  { q: "In which ocean is Christmas Island located?", a: ["Atlantic Ocean", "Pacific Ocean", "Indian Ocean", "Arctic Ocean"], c: 2 },
+  { q: "What traditional hidden treat is often baked inside a British Christmas pudding?", a: ["A silver coin", "A small ring", "A candy cane", "A clove of garlic"], c: 0 },
+  { q: "Which of the following is NOT one of the three gifts brought by the Wise Men?", a: ["Gold", "Frankincense", "Myrrh", "Silver"], c: 3 },
+  { q: "What is the name of the train in The Polar Express?", a: ["The North Pole Flyer", "The Polar Express", "The Winter Comet", "The Yuletide Line"], c: 1 },
+  { q: "In the song \"Frosty the Snowman,\" what made Frosty come to life?", a: ["A magic scarf", "A winter wish", "An old silk hat", "A falling star"], c: 2 },
+  { q: "Which red-and-white striped candy was originally bent to look like a shepherd's staff?", a: ["Peppermint bark", "Candy cane", "Rock candy", "Humbug"], c: 1 },
+  { q: "What traditional Christmas plant is native to Mexico?", a: ["Holly", "Poinsettia", "Ivy", "Mistletoe"], c: 1 },
+  { q: "According to the song, what did my true love give to me on the fifth day of Christmas?", a: ["Five golden rings", "Five calling birds", "Five French hens", "Five turtle doves"], c: 0 },
+  { q: "In How the Grinch Stole Christmas, how many sizes does the Grinch’s heart grow at the end?", a: ["Two sizes", "Three sizes", "Four sizes", "Ten sizes"], c: 1 },
+  { q: "Which traditional UK festive item pulls apart with a bang and contains a paper crown and a joke?", a: ["Party popper", "Christmas cracker", "Yule log", "Mince pie"], c: 1 },
+  { q: "What is the name of the main villain in The Nightmare Before Christmas?", a: ["Jack Skellington", "Oogie Boogie", "Dr. Finkelstein", "Lock"], c: 1 },
+  { q: "Which fairy tale inspired the first gingerbread houses in Germany?", a: ["Snow White", "Cinderella", "Hansel and Gretel", "Rapunzel"], c: 2 },
+  { q: "What is the date of Boxing Day?", a: ["December 24", "December 25", "December 26", "January 1"], c: 2 },
+];
+
+const snow = document.getElementById("snow");
+for (let i = 0; i < 36; i++) {
+  const f = document.createElement("span");
+  f.className = "flake";
+  f.style.left = ((i * 2.8) % 100) + "%";
+  f.style.width = f.style.height = (2 + (i % 6)) + "px";
+  f.style.animationDuration = (9 + (i % 12)) + "s";
+  f.style.animationDelay = "-" + (i % 15) + "s";
+  f.style.opacity = String(0.45 + (i % 5) * 0.1);
+  snow.appendChild(f);
+}
+const lights = document.getElementById("lights");
+for (let i = 0; i < 14; i++) {
+  const b = document.createElement("span");
+  b.className = "bulb";
+  lights.appendChild(b);
+}
+
+let index = 0;
+let score = 0;
+let locked = false;
+
+const startEl = document.getElementById("start");
+const playEl = document.getElementById("play");
+const resultEl = document.getElementById("result");
+const qEl = document.getElementById("q");
+const optsEl = document.getElementById("opts");
+const feedback = document.getElementById("feedback");
+const nextBtn = document.getElementById("next");
+const gate = document.getElementById("gate");
+const live = document.getElementById("live");
+const bar = document.getElementById("bar");
+
+function show(el) {
+  startEl.classList.add("hidden");
+  playEl.classList.add("hidden");
+  resultEl.classList.add("hidden");
+  el.classList.remove("hidden");
+}
+
+function render() {
+  locked = false;
+  const item = QUESTIONS[index];
+  gate.textContent = "Question " + (index + 1) + " of " + QUESTIONS.length;
+  live.textContent = "Score " + score;
+  bar.style.width = ((index / QUESTIONS.length) * 100) + "%";
+  qEl.textContent = item.q;
+  feedback.textContent = "";
+  feedback.className = "feedback";
+  nextBtn.classList.remove("show");
+  nextBtn.textContent = index === QUESTIONS.length - 1 ? "See results" : "Next question";
+  optsEl.innerHTML = "";
+  item.a.forEach((label, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt";
+    btn.textContent = String.fromCharCode(65 + i) + ") " + label;
+    btn.addEventListener("click", () => choose(i, btn));
+    optsEl.appendChild(btn);
+  });
+}
+
+function choose(i, btn) {
+  if (locked) return;
+  locked = true;
+  const item = QUESTIONS[index];
+  const buttons = [...optsEl.children];
+  buttons.forEach((b, n) => {
+    b.disabled = true;
+    if (n === item.c) b.classList.add("correct");
+    if (n === i && i !== item.c) b.classList.add("wrong");
+  });
+  if (i === item.c) {
+    score += 1;
+    feedback.textContent = "Correct!";
+    feedback.className = "feedback good";
+  } else {
+    feedback.textContent = "Not quite — the answer is “" + item.a[item.c] + "”.";
+    feedback.className = "feedback bad";
+  }
+  live.textContent = "Score " + score;
+  bar.style.width = (((index + 1) / QUESTIONS.length) * 100) + "%";
+  nextBtn.classList.add("show");
+}
+
+function finish() {
+  document.getElementById("score").textContent = score + "/" + QUESTIONS.length;
+  let message = "Diverted to January — try again next flight.";
+  if (score === 25) message = "Captain Christmas. Priority boarding unlocked.";
+  else if (score >= 20) message = "Priority festive. Almost a full trolley.";
+  else if (score >= 15) message = "Extra legroom knowledge.";
+  else if (score >= 10) message = "Standard seasonal. You made the gate.";
+  document.getElementById("rank").textContent = message;
+  show(resultEl);
+}
+
+document.getElementById("begin").addEventListener("click", () => {
+  index = 0; score = 0;
+  show(playEl);
+  render();
+});
+nextBtn.addEventListener("click", () => {
+  if (!locked) return;
+  if (index >= QUESTIONS.length - 1) finish();
+  else { index += 1; render(); }
+});
+document.getElementById("again").addEventListener("click", () => {
+  index = 0; score = 0;
+  show(playEl);
+  render();
+});
+</script>
+</body>
+</html>
